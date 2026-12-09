@@ -1,0 +1,691 @@
+:root {
+    /* Fondo oscuro general de la página. */
+    --color-bg: #0D121C;
+
+    /* Fondo de las tarjetas de testimonios. */
+    --color-surface: #1C2333;
+
+    /* Fondo del footer. */
+    --color-footer: #1E293B;
+
+    /* Lima para botones, íconos, etiquetas y la parte destacada del título. */
+    --color-accent: #D6F98A;
+
+    /* Blanco para los títulos y el texto principal. */
+    --color-text: #FFFFFF;
+
+    /* Gris para las descripciones y otros textos secundarios. */
+    --color-muted: #8A93A6;
+
+    /* Texto oscuro sobre el fondo lima, como en el botón Suscribirme. */
+    --color-on-accent: #0D121C;
+
+    /* Rojo para el borde y el mensaje cuando el correo es inválido. */
+    --color-error: #FF6B6B;
+
+    /* Forma de píldora para botones, campos de correo y etiquetas. */
+    --radius-pill: 999px;
+
+    /* Esquinas redondeadas para las tarjetas y la imagen de Nosotros. */
+    --radius-card: 24px;
+
+    /* Tipografía general del sitio. Si Inter no carga, se usa sans-serif. */
+    --font-family: "Inter", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-family);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.header{
+    padding: 1rem 0;
+}
+
+.header-container{
+    display: grid;
+}
+
+/* le digo a mi menu y a mi logo, que empiecen en la misma fila y en la misma celda */
+.brand-header,
+.main-burger{
+grid-area: 1/1;
+}
+
+.brand-header{
+    justify-self: start;
+    align-self: start;
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-accent);
+    text-decoration: none;
+    z-index: 1;
+}
+
+.main-burger summary{
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: auto;
+    width: fit-content;
+    border: 0.125rem solid var(--color-accent);
+    border-radius: var(--radius-pill);
+    padding: 0.5rem 0.8rem;
+    min-height: 2.75rem;
+}
+
+.nav-links{
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+}
+
+.nav-links a{
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.625rem;
+    color: var(--color-muted);
+    text-decoration: none;
+}
+
+/* uso la pseudoclase focus-visble para poder navegar el main burger con el tab y sea visible */
+.main-burger summary:focus-visible,
+.nav-links a:focus-visible {
+    outline: 0.125rem solid var(--color-accent);
+    outline-offset: 0.125rem;
+}
+
+.hero{
+    padding-block: 3rem;
+    background: radial-gradient(circle at top left,rgb(214 249 138 / 20%),transparent 70%), 
+    repeating-linear-gradient(60deg, transparent 0 1.4375rem, rgb(214 249 138 / 8%) 1.4375rem 1.5rem) left top / 50% 60% no-repeat;
+}
+
+.container-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    text-align: center;
+}
+
+.container-hero h1 {
+    max-width: 17.5rem;
+    margin: 0 auto;
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.container-hero p {
+    margin: 0;
+}
+
+.container-hero h1 span {
+    color: var(--color-accent);
+}
+
+.form-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* oculto el label del formulario, para que los navegadores lo puedan seguir leyendo pero que no se vea, clip path me recorta todo lo que esta en la caja y el over todo lo que ya esta afuera */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.form-hero input,
+.form-hero button {
+    min-height: 2.75rem;
+    padding-inline: 0.875rem;
+    border-radius: var(--radius-pill);
+    font: inherit;
+}
+
+.form-hero input {
+    background: var(--color-bg);
+    border: 0.0625rem solid var(--color-muted);
+    color: var(--color-text);
+}
+
+.form-hero button {
+    background: var(--color-accent);
+    border: 0;
+    color: var(--color-on-accent);
+    font-weight: 600;
+}
+
+.form-error {
+    display: none;
+    margin: 0;
+    color: var(--color-error);
+    font-size: 0.875rem;
+}
+
+.form-hero input:user-invalid {
+    border-color: var(--color-error);
+}
+
+.form-hero input:user-invalid + .form-error {
+    display: block;
+}
+
+.about {
+    padding: 3rem 0;
+}
+
+.us-content,
+.us-text,
+.us-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.us-content,
+.us-details {
+    gap: 0.8rem;
+}
+
+.us-text {
+    gap: 1rem;
+}
+
+.us-label,
+.us-text h2,
+.description-us {
+    margin: 0;
+}
+
+.us-label {
+    align-self: flex-start;
+    padding: 0.25rem 0.625rem;
+    border-radius: var(--radius-pill);
+    background-color: rgb(214 249 138 / 14%);
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.us-text h2{
+    font-size: 1.625rem;
+    line-height: 1.15;
+    font-weight: 600;
+}
+
+.about-image {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-card);
+}
+
+.description-us {
+    color: var(--color-muted);
+    margin-top: 0.5rem;
+}
+
+.us-link {
+    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Servicios */
+.container-services,
+.services-heading,
+.services-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.container-services {
+    gap: 1.5rem;
+}
+
+.services-heading,
+.services-list {
+    gap: 0.75rem;
+}
+
+.services-heading > h2,
+.services-heading > p,
+.service-text h3,
+.service-text p {
+    margin: 0;
+}
+
+.services-description,
+.service-text p {
+    color: var(--color-muted);
+}
+
+.services-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.service-box {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-card);
+}
+
+/* con flex shrink le digo a mi icono que no puede cambiar de tamaño */
+.service-icon {
+    width: 2.5rem;
+    height: auto;
+    flex-shrink: 0;
+}
+
+/* Preguntas y boletín */
+.faq {
+    padding: 3rem 0;
+}
+
+.faq-content,
+.faq-questions,
+.suscription {
+    display: flex;
+    flex-direction: column;
+}
+
+.faq-content {
+    gap: 1.5rem;
+}
+
+.faq-questions {
+    gap: 0.75rem;
+}
+
+.faq-questions > h2,
+.suscription > h2,
+.suscription > p {
+    margin: 0;
+}
+
+.faq-ask {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-card);
+}
+
+.faq-ask summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+}
+
+/* uso la pseudoclase after para crear el circulo con el "+" flex shrink no le permite cambiar de tamaño o sea que siempre lo mantiene fijo */
+.faq-ask summary::after {
+    content: "+";
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+}
+
+/* uso la pseudoclase after con el selector [] para que detecte si mi summary esta desplegado me remplazada el "+" por el "-"*/
+.faq-ask[open] summary::after {
+    content: "−";
+}
+
+.faq-ask > p {
+    margin: 0;
+    padding: 0 1rem 1rem;
+    color: var(--color-muted);
+}
+
+.suscription {
+    gap: 0.45rem;
+}
+
+.suscription > p {
+    margin-bottom: 1.5rem;
+    color: var(--color-muted);
+}
+
+/* Testimonios */
+.testimonials {
+    padding: 3rem 0;
+}
+
+.container-testimonials,
+.testimonials-heading,
+.testimonial-surface {
+    display: flex;
+    flex-direction: column;
+}
+
+.container-testimonials {
+    gap: 1.5rem;
+}
+
+.testimonials-heading,
+.testimonial-surface {
+    gap: 0.75rem;
+}
+
+.testimonials-heading > p,
+.testimonials-heading > h2,
+.testimonial-author h3,
+.testimonial-author p,
+.testimonial-surface blockquote,
+.testimonial-surface blockquote p {
+    margin: 0;
+}
+
+/* Carrusel móvil */
+/* .aplico el overflow x para cuando el contenido sea muy ancho, me permita deslizar, y el  scroll-snap-type: x mandatory hace que cuando so suelte el dedo entre dos tarjetas se direccione a una por un punto de anclaje  */
+.section-testimonial {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+
+/* uso flex 0 0 88% para que no crezca ni se encoja y le doy un tamaño mas o menos fijo para que se pueda ver un pedazo de la tarjet al lado,  el snap aling me permite poner a mi borde izquierdo de cada tarjeta como punto de anclaje y el container type me permite consultar si quedo anclado o no  */
+.testimonial-card {
+    display: grid;
+    flex: 0 0 88%;
+    min-width: 0;
+    scroll-snap-align: start;
+    container-type: scroll-state;
+}
+
+/* aplico la pseudoclase last child que me hace refencia como al ultimo elemento, el snap aling end me toma como punto de anclaje mi borde derecho   */
+.testimonial-card:last-child {
+    scroll-snap-align: end;
+}
+
+.testimonial-surface {
+    padding: 1rem;
+    border-radius: var(--radius-card);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.testimonial-avatar {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+    font-weight: 700;
+}
+
+.testimonial-author h3 {
+    font-size: 1rem;
+}
+
+.testimonial-author p,
+.testimonial-surface blockquote {
+    font-size: 0.875rem;
+    color: var(--color-muted);
+}
+
+/* La tarjeta que queda ajustada se pinta de lima */
+@container scroll-state(snapped: x) {
+    .testimonial-surface {
+        background-color: var(--color-accent);
+        color: var(--color-on-accent);
+    }
+
+    .testimonial-author p,
+    .testimonial-surface blockquote {
+        color: inherit;
+    }
+
+    .testimonial-avatar {
+        background-color: var(--color-bg);
+        color: var(--color-accent);
+    }
+}
+
+/* numeritos*/
+.testimonials-nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.testimonials-nav a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+.testimonials-nav a:focus-visible {
+    outline: 0.125rem solid var(--color-accent);
+    outline-offset: 0.125rem;
+}
+
+/* footer */
+/* Pie de página */
+.footer {
+    padding-block: 1.5rem;
+    background-color: var(--color-footer);
+    color: var(--color-muted);
+    font-size: 0.875rem;
+}
+
+.container-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.container-footer > p,
+.footer-links {
+    margin: 0;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    padding: 0;
+    list-style: none;
+}
+
+.footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: var(--color-accent);
+}
+
+.footer-links a:focus-visible {
+    outline: 0.125rem solid var(--color-accent);
+    outline-offset: 0.125rem;
+}
+
+/* En pantallas pequeñas uso el menú desplegable, por eso oculto el de escritorio. */
+.desktop-nav {
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .container-hero h1 {
+        max-width: 22ch;
+        font-size: clamp(2rem, 4.5vw, 3.5rem);
+    }
+
+    /* Limito el ancho del formulario del hero y lo centro. */
+    .hero .form-hero {
+        width: 100%;
+        max-width: 29rem;
+        margin-inline: auto;
+    }
+
+    /* Pongo el correo y el botón en dos columnas. */
+    .hero .form-hero,
+    .suscription .form-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .form-hero input {
+        min-width: 0;
+    }
+
+    /* Mantengo el botón arriba a la derecha aunque aparezca un error. */
+    .form-hero button {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    /* Pongo el error debajo y le doy el ancho de las dos columnas. */
+    .form-hero .form-error {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    /* Repito image para que la imagen ocupe las dos filas de la derecha. */
+    .us-content {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "title image"
+            "details image";
+        column-gap: 2rem;
+    }
+ 
+    .us-text {
+        grid-area: title;
+        align-self: end;
+    }
+
+    .us-details {
+        grid-area: details;
+        align-self: start;
+    }
+
+    /* Centro la imagen en el espacio de sus dos filas. */
+    .about-image {
+        grid-area: image;
+        align-self: center;
+    }
+
+    /* Reduzco el ancho de cada tarjeta para que se vea más de la siguiente. */
+    .testimonial-card {
+        flex-basis: 60%;
+    }
+}
+
+
+@media (min-width: 1024px) {
+    /* Pongo el logo a la izquierda y la navegación a la derecha. */
+    .header-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .brand-header {
+        align-self: center;
+    }
+
+    /* Cambio el menú desplegable por la navegación de escritorio. */
+    .main-burger {
+        display: none;
+    }
+
+    .desktop-nav {
+        display: block;
+    }
+
+    .desktop-nav .nav-links {
+        display: flex;
+        gap: 0.5rem;
+        margin: 0;
+    }
+
+    /* En Servicios separo el título de la lista, y en FAQ las preguntas del boletín. */
+    .container-services,
+    .faq-content {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+        gap: 2rem;
+    }
+
+    /* Muestro las tres tarjetas juntas y desactivo el ajuste del carrusel. */
+    .section-testimonial {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        overflow: visible;
+        scroll-snap-type: none;
+    }
+ 
+    .testimonials-nav {
+        display: none;
+    }
+  
+    .container-footer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
