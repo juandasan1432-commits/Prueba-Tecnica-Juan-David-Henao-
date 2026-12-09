@@ -5,8 +5,8 @@ Landing page de una empresa que audita la calidad y la seguridad del software de
 - **Autor:** Juan David Henao Jaramillo
 - **Clan:** Tesla
 - **Cohorte:** 8
-- **Repositorio público:** [Pegar enlace de GitHub]
-- **Sitio publicado:** [Pegar enlace de GitHub Pages]
+- **Repositorio público:** [Pegar enlace ]
+- **Sitio publicado:** [https://juandasan1432-commits.github.io/Prueba-Tecnica-Juan-David-Henao-/
 
 ## Capturas
 
