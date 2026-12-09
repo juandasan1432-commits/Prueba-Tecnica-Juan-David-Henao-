@@ -29,3 +29,7 @@ Landing page de una empresa que audita la calidad y la seguridad del software de
 - El botón del menú ocupaba toda la fila. Le puse `width: fit-content` para ajustarlo a su contenido y `margin-left: auto` para llevarlo a la derecha.
 - Quería mostrar primero el título y luego la imagen en móvil. En pantallas más anchas usé `grid-template-areas` para poner la imagen a la derecha sin cambiar el orden del HTML.
 -El carrusel se movía bien, pero la tarjeta que quedaba de principal no se pintaba de lima. Así que agregué container-type: scroll-state a cada tarjeta y usé @container scroll-state(snapped: x) para saber cuál quedó alineada al deslizar. Cuando eso pasa, le cambio el fondo a lima y el texto a oscuro para que se lea bien.
+
+en el commit se me subio con el nombre de ramel gonzales ya que no hice git config, disculpas
+
+mi nombre es juan david henao 
